@@ -31,6 +31,9 @@ Every class has default preferences that decide how items are scored. You can ch
 ### Saved Item Lists
 Save items to named lists, such as a shopping list for the next level or a party loot wish list. Add an item to a list from its result card, create as many lists as you like, and see the total gold value at the top of each list. Lists can be exported to and imported from a file. They are stored in your browser.
 
+### Themes
+Pick a look from the theme menu at the top right: the standard system, light or dark themes, or one of six Pathfinder-inspired themes (Parchment and ink, Dragon's hoard, Absalom brass and slate, Fey wilds, Arcane sihedron, Irrisen frost). Your choice is remembered in your browser.
+
 ### Presets and sharing
 Save your current filters as a named preset, or copy a share code that someone else can paste in to load the same filters.
 

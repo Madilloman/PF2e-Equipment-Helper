@@ -5,7 +5,7 @@
 <title>PF2e Equipment Helper</title>
 <style>
 :root{--bg:#eef1f0;--panel:#fff;--ink:#17232b;--mute:#58686f;--line:#cbd5d3;--acc:#1f5f5b;--accink:#fff;--brass:#9a6b12;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a1d;--panel:#18262a;--ink:#e6eeec;--mute:#93a6a8;--line:#2c4044;--acc:#5fc2b8;--accink:#0b1517;--brass:#e0b04f}}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#101a1d;--panel:#18262a;--ink:#e6eeec;--mute:#93a6a8;--line:#2c4044;--acc:#5fc2b8;--accink:#0b1517;--brass:#e0b04f}}
 :root[data-theme="dark"]{--bg:#101a1d;--panel:#18262a;--ink:#e6eeec;--mute:#93a6a8;--line:#2c4044;--acc:#5fc2b8;--accink:#0b1517;--brass:#e0b04f}
 *{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Alegreya Sans","Segoe UI",system-ui,sans-serif}
@@ -50,8 +50,8 @@ th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
 .tag.act.actc{font-size:.88rem}
 .hint{color:var(--mute);font-size:.88rem;margin:0 0 8px}
 :root{--red:#b3261e}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#d4574e}}
-:root[data-theme="dark"]{--red:#d4574e}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--red:#d4574e}}
+:root[data-theme="dark"],:root[data-theme="hoard"],:root[data-theme="slate"],:root[data-theme="arcane"]{--red:#d4574e}
 .chip.off,.opt.off{background:var(--red);color:#fff;border-color:var(--red)}
 .chip.off{text-decoration:line-through}
 .dd{position:relative}
@@ -64,8 +64,8 @@ th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
 .hd{padding:1px 9px;font-size:.8rem;margin-left:8px}
 .item h3 a.ry-uncommon{color:var(--cu)}.item h3 a.ry-rare{color:var(--cr)}.item h3 a.ry-unique{color:var(--cq)}
 :root{--cu:#b45309;--cr:#1d4ed8;--cq:#be185d}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cu:#f59e42;--cr:#6ea8fe;--cq:#ff7eb6}}
-:root[data-theme="dark"]{--cu:#f59e42;--cr:#6ea8fe;--cq:#ff7eb6}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--cu:#f59e42;--cr:#6ea8fe;--cq:#ff7eb6}}
+:root[data-theme="dark"],:root[data-theme="hoard"],:root[data-theme="slate"],:root[data-theme="arcane"]{--cu:#f59e42;--cr:#6ea8fe;--cq:#ff7eb6}
 .star{padding:1px 8px;font-size:.95rem;margin-left:8px;color:var(--brass)}
 .book{padding:2px 8px;margin-left:8px;line-height:0;color:var(--brass)}.book svg{width:16px;height:16px;vertical-align:middle}.chip.book[aria-pressed=true]{background:none;color:var(--brass);border-color:var(--brass)}
 .slhelp{margin:0 0 10px}.bki{display:inline-block;color:var(--brass);border:1px solid var(--line);border-radius:999px;padding:0 6px;line-height:0;vertical-align:-3px}.bki svg{width:14px;height:14px}
@@ -82,11 +82,11 @@ th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
 .ri{margin-right:6px;font-size:.95em}
 .ry-uncommon{color:var(--cu)}.ry-rare{color:var(--cr)}.ry-unique{color:var(--cq)}
 :root{--cr:#1e3a8a;--cq:#7e22ce}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cr:#5b8def;--cq:#c084fc}}
-:root[data-theme="dark"]{--cr:#5b8def;--cq:#c084fc}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--cr:#5b8def;--cq:#c084fc}}
+:root[data-theme="dark"],:root[data-theme="hoard"],:root[data-theme="slate"],:root[data-theme="arcane"]{--cr:#5b8def;--cq:#c084fc}
 :root{--dfire:#c2410c;--delec:#a16207;--dcold:#0369a1;--dacid:#4d7c0f;--dpois:#7e22ce;--dsoni:#0f766e;--dment:#be185d;--dforc:#4338ca;--dspir:#475569;--dvita:#b45309;--dvoid:#6b21a8;--dblee:#b91c1c;--dphys:#57534e}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--dfire:#fb923c;--delec:#facc15;--dcold:#7dd3fc;--dacid:#a3e635;--dpois:#c084fc;--dsoni:#5eead4;--dment:#f472b6;--dforc:#a5b4fc;--dspir:#cbd5e1;--dvita:#fcd34d;--dvoid:#a78bfa;--dblee:#f87171;--dphys:#d6d3d1}}
-:root[data-theme="dark"]{--dfire:#fb923c;--delec:#facc15;--dcold:#7dd3fc;--dacid:#a3e635;--dpois:#c084fc;--dsoni:#5eead4;--dment:#f472b6;--dforc:#a5b4fc;--dspir:#cbd5e1;--dvita:#fcd34d;--dvoid:#a78bfa;--dblee:#f87171;--dphys:#d6d3d1}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--dfire:#fb923c;--delec:#facc15;--dcold:#7dd3fc;--dacid:#a3e635;--dpois:#c084fc;--dsoni:#5eead4;--dment:#f472b6;--dforc:#a5b4fc;--dspir:#cbd5e1;--dvita:#fcd34d;--dvoid:#a78bfa;--dblee:#f87171;--dphys:#d6d3d1}}
+:root[data-theme="dark"],:root[data-theme="hoard"],:root[data-theme="slate"],:root[data-theme="arcane"]{--dfire:#fb923c;--delec:#facc15;--dcold:#7dd3fc;--dacid:#a3e635;--dpois:#c084fc;--dsoni:#5eead4;--dment:#f472b6;--dforc:#a5b4fc;--dspir:#cbd5e1;--dvita:#fcd34d;--dvoid:#a78bfa;--dblee:#f87171;--dphys:#d6d3d1}
 .dmg{font-weight:700;white-space:nowrap}.dmi{width:.95em;height:.95em;vertical-align:-.12em;margin-left:2px}.d-fire{color:var(--dfire)}.d-elec{color:var(--delec)}.d-cold{color:var(--dcold)}.d-acid{color:var(--dacid)}.d-pois{color:var(--dpois)}.d-soni{color:var(--dsoni)}.d-ment{color:var(--dment)}.d-forc{color:var(--dforc)}.d-spir{color:var(--dspir)}.d-vita{color:var(--dvita)}.d-void{color:var(--dvoid)}.d-blee{color:var(--dblee)}.d-phys{color:var(--dphys)}
 [hidden]{display:none!important}
 .lgb{font-size:.72rem;font-style:italic;font-weight:400;font-family:inherit;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:4px;vertical-align:middle}
@@ -103,8 +103,16 @@ details.fg{border-top:1px solid var(--line);margin-top:12px;padding-top:6px}deta
 .gd{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--brass);border-radius:8px;padding:8px 14px;margin:0 0 10px}
 .gd summary{cursor:pointer;font-weight:700}.gd ul{margin:8px 0 4px;padding-left:20px}.gd li{margin:3px 0}
 footer{max-width:1100px;margin:auto;padding:0 20px 30px;color:var(--mute);font-size:.88rem}footer p{margin:0 0 8px}footer a,.fb a{color:var(--acc)}.fb{margin-top:6px!important;font-size:.92rem}.beta{display:inline-block;vertical-align:middle;font:600 .7rem/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:4px;border:1px solid var(--brass);color:var(--brass)}
-</style></head><body>
-<header><h1>PF2e Equipment Helper <span class="beta">Beta</span></h1><p>Choose your class and see the items that suit it best, ranked from the top. Want a quick list? Click &lsquo;Popular for this class&rsquo; to show a curated shortlist as well as helpful guidelines for equipment selection. Use the many filters available to find exactly what you&rsquo;re looking for.</p><p class="fb">This is a prototype. Found a bug or have an idea? <a href="https://github.com/Madilloman/PF2e-Equipment-Helper/issues/new/choose" target="_blank" rel="noopener">Send feedback</a>.</p></header>
+:root[data-theme="parch"]{--bg:#e9dcc0;--panel:#f6eed8;--ink:#2b1d12;--mute:#6b5842;--line:#c9b78f;--acc:#7a1f2b;--accink:#fff;--brass:#9a6b12;color-scheme:light}
+:root[data-theme="hoard"]{--bg:#15110d;--panel:#221a13;--ink:#f1e3c6;--mute:#b39f7c;--line:#4a3a28;--acc:#d9a441;--accink:#1a120a;--brass:#e0b04f;color-scheme:dark}
+:root[data-theme="slate"]{--bg:#1d2733;--panel:#273545;--ink:#e8edf3;--mute:#9fb0c2;--line:#3d4f63;--acc:#c79a45;--accink:#1b1408;--brass:#d8ae5a;color-scheme:dark}
+:root[data-theme="fey"]{--bg:#e3ecd9;--panel:#f3f7ec;--ink:#1f2e1c;--mute:#5a6e52;--line:#bccdb0;--acc:#3f7a3a;--accink:#fff;--brass:#7a4f98;color-scheme:light}
+:root[data-theme="arcane"]{--bg:#120f24;--panel:#1c1836;--ink:#ece8ff;--mute:#a69fd0;--line:#38306a;--acc:#6fd6e8;--accink:#08141a;--brass:#c58cff;color-scheme:dark}
+:root[data-theme="frost"]{--bg:#e6eef5;--panel:#f8fbfd;--ink:#162534;--mute:#576b7f;--line:#bccbd9;--acc:#2f6a96;--accink:#fff;--brass:#4f6a84;color-scheme:light}
+:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
+header{position:relative}.thp{float:right;margin:0 0 6px 12px}.thp select{font:inherit;font-size:.9rem;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:48vw}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style><script>(function(){try{var v=localStorage.getItem('pf2e-eq-theme');if(v)document.documentElement.setAttribute('data-theme',v)}catch(e){}})()</script></head><body>
+<header><div class="thp"><label for="thm" class="sr-only">Theme</label><select id="thm" aria-label="Theme"><option value="">Standard (system)</option><option value="light">Standard light</option><option value="dark">Standard dark</option><option value="parch">Parchment and ink</option><option value="hoard">Dragon’s hoard</option><option value="slate">Absalom brass and slate</option><option value="fey">Fey wilds</option><option value="arcane">Arcane sihedron</option><option value="frost">Irrisen frost</option></select></div><h1>PF2e Equipment Helper <span class="beta">Beta</span></h1><p>Choose your class and see the items that suit it best, ranked from the top. Want a quick list? Click &lsquo;Popular for this class&rsquo; to show a curated shortlist as well as helpful guidelines for equipment selection. Use the many filters available to find exactly what you&rsquo;re looking for.</p><p class="fb">This is a prototype. Found a bug or have an idea? <a href="https://github.com/Madilloman/PF2e-Equipment-Helper/issues/new/choose" target="_blank" rel="noopener">Send feedback</a>.</p></header>
 <main>
 <button class="chip" id="ftog" aria-expanded="false" aria-controls="fpanel">Filters</button>
 <button class="fcb" id="fopen" aria-label="Show filters" title="Show filters">&#9654;</button>
@@ -499,4 +507,5 @@ listPr();
 try{var hm=(location.hash||'').match(/^#f=(.+)$/);if(hm)applySnap(dec(hm[1]))}catch(e){}
 updH();updF();
 run();
+(function(){var s=document.getElementById('thm'),v='';try{v=localStorage.getItem('pf2e-eq-theme')||''}catch(e){}s.value=v;if(s.value!==v)s.value='';s.addEventListener('change',function(){var n=s.value;if(n)document.documentElement.setAttribute('data-theme',n);else document.documentElement.removeAttribute('data-theme');try{if(n)localStorage.setItem('pf2e-eq-theme',n);else localStorage.removeItem('pf2e-eq-theme')}catch(e){}})})();
 </script></body></html>
