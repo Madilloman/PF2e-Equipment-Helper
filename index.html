@@ -521,7 +521,7 @@ Object.keys(o.p).forEach(function(cn){var q=o.p[cn];if(!CL[cn]||!q||!Array.isArr
 if(!n.length){$('pxm').textContent='That code has no usable class preferences.';return}savP();loadP();run();$('pxm').textContent='Imported and saved preferences for '+n.join(', ')+(bad?' ('+bad+' skipped as invalid)':'')+'. Existing saved versions of those classes were replaced.'};
 $('preset').onclick=function(){var cn=$('pcls').value;delete PS[cn];savP();loadP();run()};
 var cur=[];
-function run(){cur=filt();updFt();updGd();var c=cfg();$('count').textContent=cur.length+' item'+(cur.length==1?'':'s')+(c.any?' for any class':' for '+$('cls').value)+', levels '+c.lo+' to '+(c.hi==99?'any':c.hi)+'. Sorted by '+sortText();
+function run(){cur=filt();updFt();updGd();var c=cfg();$('count').textContent=cur.length+' item'+(cur.length==1?'':'s')+(c.any?' for any class':' for '+$('cls').value)+', levels '+c.lo+' to '+(c.hi==99?'any':c.hi)+'.';
 $('list').innerHTML=cur.length?'':'<div class="item"><p>Nothing matches. Widen the level or price range, or clear a filter.</p></div>';
 var per=perPage(),pages=Math.max(1,Math.ceil(cur.length/per));if(page>pages)page=pages;cur.slice((page-1)*per,page*per).forEach(function(x){var c=card(x);$('list').appendChild(c);if(allOpen)c.so(true)});pager(pages,per);if(!$('v2').hidden)hl();if(!$('v3').hidden)fl()}
 function perPage(){var v=parseInt($('pp').value,10);return isNaN(v)||v<1?50:Math.min(v,1000)}
