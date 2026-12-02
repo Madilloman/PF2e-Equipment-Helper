@@ -1,6 +1,6 @@
 # PF2e Equipment Helper
 
-Choose your class and see the items that suit it best, ranked from the top. Want a quick list? Click 'Popular for this class' to show a curated shortlist as well as helpful guidelines for equipment selection. Use the many filters available to find exactly what you're looking for.
+Choose your class and see the items that suit it best, ranked from the top. Want a quick list? Click 'Show Popular Items for this Class' to show a curated shortlist as well as helpful guidelines for equipment selection. Use the many filters available to find exactly what you're looking for.
 
 **Try it:** https://madilloman.github.io/PF2e-Equipment-Helper/
 
@@ -19,7 +19,7 @@ A free GitHub account is needed to open an issue.
 ### Browse
 Pick a **class**, then narrow the list with an item **level range** and a **price range** (Price Min and Price Max, in gp). You can also search item names and descriptions, and sort results by item score, level or price (ascending or descending).
 
-- **Popular for this class:** Clicking this button shows the "What to Look For" section for your class, and displays a curated list of well-regarded gear.
+- **Show Popular Items for this Class:** Clicking this button shows the "What to Look For" section for your class, and displays a curated list of well-regarded gear.
 - **What to look for:** A short guide box for the selected class that explains which kinds of gear matter most, and lists recommended items across item types with star rankings.
 - **Filters:** Narrow results by item type, rarity, trait, worn slot, bulk, usage, hands, range, reload, content (Legacy or Remaster), weapon and armor details, resistances/immunities, activated abilities (action type, frequency, duration), and passive effects (bonus type, skill bonus, saving throw bonus, invested). Each filter can include or exclude values.
 - **Item score:** All equipment is given an item score based on class-specific weighted criteria (which can be viewed and edited in the Class Preferences section).  A button shows or hides a score on each result card. Hover over the score to see which tags added to or subtracted from it.
@@ -47,7 +47,7 @@ The whole app is a single self-contained page (`index.html`) that runs in the br
 Item data is a snapshot as of 11/16/2026 from the open-source [Foundry VTT PF2e System](https://github.com/foundryvtt/pf2e). Tags are assigned by text matching, so there may be edge cases where they do not align with the item; check the [Archives of Nethys](https://2e.aonprd.com/) link to confirm item details.
 
 ## AI Use
-Claude was used to build the website and compile information on recommended items per class.  The "What to look for" summaries visible when clicking the Popular for this Class button have been manually created, and I am in the process of manually reviewing and curating all recommended items in this section.
+Claude was used to build the website and compile information on recommended items per class.  The "What to look for" summaries visible when clicking the Show Popular Items for this Class button have been manually created, and I am in the process of manually reviewing and curating all recommended items in this section.
 
 ## Legal
 
