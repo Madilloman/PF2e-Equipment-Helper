@@ -112,9 +112,9 @@ footer{max-width:1100px;margin:auto;padding:0 20px 30px;color:var(--mute);font-s
 :root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
 header{position:relative}.thp{float:right;margin:0 0 6px 12px;display:flex;align-items:center;white-space:nowrap}.thp select{width:auto}.thp select{font:inherit;font-size:.9rem;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:48vw}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .lnkb{background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;cursor:pointer;font:inherit;font-size:.9rem}
-#asd{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:16px 18px;width:min(640px,calc(100vw - 32px));box-sizing:border-box}
-#asd::backdrop{background:rgba(0,0,0,.45)}
-#asd h2{margin:0 0 4px;font-size:1.15rem}
+#asd,#mfd{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:16px 18px;width:min(640px,calc(100vw - 32px));box-sizing:border-box}
+#asd::backdrop,#mfd::backdrop{background:rgba(0,0,0,.45)}
+#asd h2,#mfd h2{margin:0 0 4px;font-size:1.15rem}
 .asg{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin:10px 0}
 .ash{font-weight:600;font-size:.9rem;margin-bottom:4px}
 .asl{list-style:none;margin:0;padding:6px;border:1px dashed var(--line);border-radius:8px;min-height:150px;max-height:50vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
@@ -128,6 +128,12 @@ header{position:relative}.thp{float:right;margin:0 0 6px 12px;display:flex;align
 .ase{color:var(--mute);font-size:.85rem;padding:6px}
 @media(max-width:560px){.asg{grid-template-columns:1fr}.asm{flex-direction:row;justify-content:center}.asm .mv{display:inline-block;transform:rotate(90deg)}}
 .glv{color:var(--mute);font-size:.9em;white-space:nowrap}
+.achips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;align-items:center}
+.ac{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:inherit;font:inherit;font-size:.85rem;padding:3px 6px 3px 10px;cursor:pointer}
+.ac b{font-weight:400;color:var(--mute);font-size:1rem;line-height:1}
+.ac.neg{background:var(--red);color:#fff;border-color:var(--red)}.ac.neg b{color:#fff}
+.ac:hover{border-color:var(--acc)}
+.fm[hidden]{display:none}
 </style><script>(function(){try{var v=localStorage.getItem('pf2e-eq-theme');if(v)document.documentElement.setAttribute('data-theme',v)}catch(e){}})()</script></head><body>
 <header><div class="thp"><label for="thm" style="display:inline;margin:0 6px 0 0;font-size:.9rem;font-weight:400">Theme:</label><select id="thm" aria-label="Theme"><option value="">Standard (system)</option><option value="light">Standard light</option><option value="dark">Standard dark</option><option value="parch">Parchment and ink</option><option value="hoard">Dragon’s hoard</option><option value="slate">Absalom brass and slate</option><option value="fey">Fey wilds</option><option value="arcane">Arcane sihedron</option><option value="frost">Irrisen frost</option></select></div><h1>PF2e Equipment Helper <span class="beta">Beta</span></h1><p>Choose your class and see the items that suit it best, ranked from the top. Want a quick list? Click &lsquo;Show Popular Items for this Class&rsquo; to show a curated shortlist as well as helpful guidelines for equipment selection. Use the many filters available to find exactly what you&rsquo;re looking for.</p><p class="fb">This is a prototype. Found a bug or have an idea? <a href="https://github.com/Madilloman/PF2e-Equipment-Helper/issues/new/choose" target="_blank" rel="noopener">Send feedback</a>.</p></header>
 <main>
@@ -135,36 +141,38 @@ header{position:relative}.thp{float:right;margin:0 0 6px 12px;display:flex;align
 <button class="fcb" id="fopen" aria-label="Show filters" title="Show filters">&#9654;</button>
 <section class="panel" id="fpanel" aria-label="Filters"><button class="fcb" id="fcol" aria-label="Hide filters" title="Hide filters">&#9664;</button>
 <p class="hint">Click to include. Several picks in one filter match any of them. Ctrl/Cmd-click or right-click to exclude (red). Click again to clear.</p><div class="row" style="align-items:center;margin-bottom:6px"><label style="font-weight:400;margin:0"><input type="checkbox" id="xm">Exclude mode (tap to exclude)</label><button class="chip" id="clr" style="flex:none">Clear filters</button></div>
+<div class="row" style="margin:0 0 8px"><button type="button" class="chip" id="mf" style="flex:none" aria-haspopup="dialog">More filters</button></div>
 <details id="prbox" style="margin:0 0 10px"><summary style="cursor:pointer;font-weight:600">Presets and sharing</summary>
 <div class="lb" style="font-weight:400">Save the current filters</div><div class="row"><input id="prn" placeholder="Preset name" aria-label="Preset name"><button class="chip" id="prs" style="flex:none">Save</button></div>
 <div class="lb" style="font-weight:400">Saved presets</div><div class="row"><select id="psel" aria-label="Saved presets"></select><button class="chip" id="prl" style="flex:none">Load</button><button class="chip" id="prd" style="flex:none">Delete</button></div>
 <div class="lb" style="font-weight:400">Share these filters</div><textarea id="shc" rows="3" aria-label="Share code" placeholder="Share code appears here. Paste a code from someone else and click Apply."></textarea>
 <div class="row" style="margin-top:6px"><button class="chip" id="shm" style="flex:none">Make code</button><button class="chip" id="sha" style="flex:none">Apply code</button></div><p class="hint" id="shmsg" style="margin-top:6px"></p></details>
-<label for="cls">Class</label><select id="cls"></select>
-<div class="row" style="margin:6px 0 8px"><button class="chip" id="pop" aria-pressed="false">Show Popular Items for this Class</button></div>
-<div class="row"><div><label for="lo">Item level from</label><input id="lo" type="number" min="0" max="25" value="0"></div><div><label for="hi">to</label><input id="hi" type="number" min="0" max="25" placeholder="none"></div></div>
-<label for="q">Search name</label><input id="q" type="search">
-<label for="qd">Search description</label><input id="qd" type="search">
-<div class="lb" id="l1">General Categories</div><div class="chips" id="roles" role="group" aria-labelledby="l1"></div>
-<div class="row"><div><label for="pmin">Price (Min)</label><input id="pmin" type="number" min="0" step="any" placeholder="none"></div><div><label for="pmax">Price (Max)</label><input id="pmax" type="number" min="0" step="any" placeholder="none"></div></div>
-<div class="lb" id="lbkind">Item type</div><div class="dd" id="kind"></div>
-<div class="lb" id="lbslot">Worn slot</div><div class="dd" id="slot"></div>
-<div class="lb" id="lbskill">Skill bonus</div><div class="dd" id="skill"></div>
-<div class="lb" id="lbsave">Saving throw bonus</div><div class="dd" id="save"></div>
-<div class="lb" id="l4">Passive effects</div><div class="chips" id="buff" role="group" aria-labelledby="l4"></div>
-<div class="lb" id="l4b">Bonus type</div><div class="chips" id="bonus" role="group" aria-labelledby="l4b"></div>
-<div class="lb" id="lbtr">Trait</div><div class="dd" id="tr"></div>
-<div class="lb" id="lbusage">Usage</div><div class="dd" id="usage"></div>
-<div class="lb" id="lbbulk">Bulk</div><div class="dd" id="bulk"></div>
-<div class="lb" id="lbinv">Invested</div><div class="dd" id="inv"></div>
-<div class="lb" id="lbrar">Item rarity</div><div class="dd" id="rar"></div>
-<details class="fg" data-k="abil,acts,freq,dur"><summary>Activated Abilities<span class="fgn"></span></summary>
+<div id="fmods">
+<div class="fm" data-m="cls"><label for="cls">Class</label><select id="cls"></select></div>
+<div class="fm" data-m="pop"><div class="row" style="margin:6px 0 8px"><button class="chip" id="pop" aria-pressed="false">Show Popular Items for this Class</button></div></div>
+<div class="fm" data-m="lvl"><div class="row"><div><label for="lo">Item level from</label><input id="lo" type="number" min="0" max="25" value="0"></div><div><label for="hi">to</label><input id="hi" type="number" min="0" max="25" placeholder="none"></div></div></div>
+<div class="fm" data-m="q"><label for="q">Search name</label><input id="q" type="search"></div>
+<div class="fm" data-m="qd"><label for="qd">Search description</label><input id="qd" type="search"></div>
+<div class="fm" data-m="roles"><div class="lb" id="l1">General Categories</div><div class="chips" id="roles" role="group" aria-labelledby="l1"></div></div>
+<div class="fm" data-m="price"><div class="row"><div><label for="pmin">Price (Min)</label><input id="pmin" type="number" min="0" step="any" placeholder="none"></div><div><label for="pmax">Price (Max)</label><input id="pmax" type="number" min="0" step="any" placeholder="none"></div></div></div>
+<div class="fm" data-m="kind"><div class="lb" id="lbkind">Item type</div><div class="dd" id="kind"></div></div>
+<div class="fm" data-m="slot"><div class="lb" id="lbslot">Worn slot</div><div class="dd" id="slot"></div></div>
+<div class="fm" data-m="skill"><div class="lb" id="lbskill">Skill bonus</div><div class="dd" id="skill"></div></div>
+<div class="fm" data-m="save"><div class="lb" id="lbsave">Saving throw bonus</div><div class="dd" id="save"></div></div>
+<div class="fm" data-m="buff"><div class="lb" id="l4">Passive effects</div><div class="chips" id="buff" role="group" aria-labelledby="l4"></div></div>
+<div class="fm" data-m="bonus"><div class="lb" id="l4b">Bonus type</div><div class="chips" id="bonus" role="group" aria-labelledby="l4b"></div></div>
+<div class="fm" data-m="tr"><div class="lb" id="lbtr">Trait</div><div class="dd" id="tr"></div></div>
+<div class="fm" data-m="usage"><div class="lb" id="lbusage">Usage</div><div class="dd" id="usage"></div></div>
+<div class="fm" data-m="bulk"><div class="lb" id="lbbulk">Bulk</div><div class="dd" id="bulk"></div></div>
+<div class="fm" data-m="inv"><div class="lb" id="lbinv">Invested</div><div class="dd" id="inv"></div></div>
+<div class="fm" data-m="rar"><div class="lb" id="lbrar">Item rarity</div><div class="dd" id="rar"></div></div>
+<div class="fm" data-m="g:abil"><details class="fg" data-k="abil,acts,freq,dur"><summary>Activated Abilities<span class="fgn"></span></summary>
 <div class="lb" id="l5">Ability type</div><div class="chips" id="abil" role="group" aria-labelledby="l5"></div>
 <div class="lb" id="l2">Action type</div><div class="chips" id="acts" role="group" aria-labelledby="l2"></div>
 <div class="lb" id="l3">Frequency</div><div class="chips" id="freq" role="group" aria-labelledby="l3"></div>
 <div class="lb" id="l3d">Duration</div><div class="chips" id="dur" role="group" aria-labelledby="l3d"></div>
-</details>
-<details class="fg" data-k="wtype,wcat,grp,hands,wrange,wreload,bw,wdie,dtype"><summary>Weapons<span class="fgn"></span></summary>
+</details></div>
+<div class="fm" data-m="g:wtype"><details class="fg" data-k="wtype,wcat,grp,hands,wrange,wreload,bw,wdie,dtype"><summary>Weapons<span class="fgn"></span></summary>
 <div class="lb" id="lbwtype">Weapon category</div><div class="dd" id="wtype"></div>
 <div class="lb" id="lbwcat">Weapon proficiency</div><div class="dd" id="wcat"></div>
 <div class="lb" id="lbgrp">Weapon group</div><div class="dd" id="grp"></div>
@@ -174,22 +182,24 @@ header{position:relative}.thp{float:right;margin:0 0 6px 12px;display:flex;align
 <div class="lb" id="lbbw">Base weapon</div><div class="dd" id="bw"></div>
 <div class="lb" id="lbwdie">Weapon damage die</div><div class="dd" id="wdie"></div>
 <div class="lb" id="lbdtype">Weapon damage type</div><div class="dd" id="dtype"></div>
-</details>
-<details class="fg" data-k="acat,agrp,ba"><summary>Armor<span class="fgn"></span></summary>
+</details></div>
+<div class="fm" data-m="g:acat"><details class="fg" data-k="acat,agrp,ba"><summary>Armor<span class="fgn"></span></summary>
 <div class="lb" id="lbacat">Armor category</div><div class="dd" id="acat"></div>
 <div class="lb" id="lbagrp">Armor group</div><div class="dd" id="agrp"></div>
 <div class="lb" id="lbba">Base armor</div><div class="dd" id="ba"></div>
-</details>
-<details class="fg" data-k="rtype,rval,itype"><summary>Resistances and Immunities<span class="fgn"></span></summary>
+</details></div>
+<div class="fm" data-m="g:rtype"><details class="fg" data-k="rtype,rval,itype"><summary>Resistances and Immunities<span class="fgn"></span></summary>
 <div class="lb" id="lbrtype">Resistance type</div><div class="dd" id="rtype"></div>
 <div class="lb" id="lbrval">Resistance value</div><div class="dd" id="rval"></div>
 <div class="lb" id="lbitype">Immunity type</div><div class="dd" id="itype"></div>
-</details>
-<div class="lb" id="lbsrc">Source</div><div class="dd" id="src"></div>
-<div class="lb" id="lbcnt">Content (Legacy or Remaster)</div><div class="dd" id="cnt"></div>
+</details></div>
+<div class="fm" data-m="src"><div class="lb" id="lbsrc">Source</div><div class="dd" id="src"></div></div>
+<div class="fm" data-m="cnt"><div class="lb" id="lbcnt">Content (Legacy or Remaster)</div><div class="dd" id="cnt"></div></div>
+</div>
 </section>
 <section>
 <div class="tabs" role="tablist"><button class="tab" role="tab" id="t1" aria-selected="true">Browse</button><button class="tab" role="tab" id="t3" aria-selected="false">Saved Item Lists</button><button class="tab" role="tab" id="t2" aria-selected="false">Hidden items</button><button class="tab" role="tab" id="t4" aria-selected="false">Class Preferences</button></div>
+<div id="achips" class="achips" aria-label="Active filters" hidden></div>
 <div id="v1"><div class="row" style="align-items:center;margin-bottom:10px"><p id="count" aria-live="polite" style="margin:0"></p><label for="pp" style="margin:0;font-weight:400;flex:none">Per page</label><input id="pp" type="number" min="1" max="1000" value="50" style="width:80px;flex:none"><button class="chip" id="xall" style="flex:none">Expand all</button></div>
 <div class="row" style="align-items:center;margin-bottom:10px"><label for="sort" style="margin:0;font-weight:400;flex:none">Sort by</label><select id="sort" style="flex:none;width:auto"><option value="score">Item score</option><option value="level">Level</option><option value="price">Price</option></select><button class="chip" id="sdir" style="flex:none" aria-label="Sort direction: high to low">High to low</button><button class="chip" id="scb" style="flex:none" aria-pressed="false">Show item scores</button></div>
 <div style="margin:-4px 0 10px"><button type="button" class="lnkb" id="adv" aria-haspopup="dialog">Advanced Sorting</button></div><details id="pguide" class="gd" open hidden><summary id="gds"></summary><ul id="gdl"></ul><div id="gdx"></div><p class="hint" id="gdn"></p></details>
@@ -206,6 +216,11 @@ header{position:relative}.thp{float:right;margin:0 0 6px 12px;display:flex;align
 <div id="v3" hidden><p class="note slhelp">To save an item, click the list icon <span class="bki"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h13M3 12h13M3 18h8"/><path d="M18 14v8M14 18h8"/></svg></span> next to its level on the Browse tab (or here). Pick one or more of your lists, or type a name to start a new one. The plus changes to a check mark once the item is on a list.</p><div class="slbar"><label for="slsel" style="margin:0;flex:none">Item list</label><select id="slsel" style="flex:1 1 180px;width:auto"></select><span class="slbtns"><button class="chip" id="slnew">New</button><button class="chip" id="slren">Rename</button><button class="chip" id="slexp">Export</button><button class="chip" id="slimp">Import</button><button class="chip" id="sldel">Delete</button></span><input type="file" id="slfile" accept=".json,application/json" hidden></div>
 <div class="slform" id="slform" hidden><label for="slname" id="slflab" style="margin:0">List name</label><input id="slname" maxlength="80"><button class="chip" id="slok">Save</button><button class="chip" id="slcancel">Cancel</button></div>
 <p class="note" id="fcount" aria-live="polite"></p><div id="flist"></div></div>
+<dialog id="mfd" aria-labelledby="mfh"><div class="asf"><h2 id="mfh">More filters</h2><p class="note">Active filters appear in the filter pane in this order. Double-click or drag a filter to move it to the other list, or select filters and use the arrows. Your choice is saved in this browser.</p>
+<div class="asg"><div><div class="ash" id="mfah">Active filters (shown in pane)</div><ul id="mfa" class="asl" aria-labelledby="mfah" aria-multiselectable="true"></ul><div class="row" style="margin-top:6px"><button type="button" class="chip" id="mfu" style="flex:none">Move up</button><button type="button" class="chip" id="mfdn" style="flex:none">Move down</button></div></div>
+<div class="asm"><button type="button" class="chip" id="mfto" aria-label="Move selected filters to the active list" title="Move selected to active"><span class="mv">&#9664;</span></button><button type="button" class="chip" id="mffr" aria-label="Move selected filters to the inactive list" title="Move selected to inactive"><span class="mv">&#9654;</span></button></div>
+<div><div class="ash" id="mfih">Inactive filters</div><ul id="mfi" class="asl" aria-labelledby="mfih" aria-multiselectable="true"></ul></div></div>
+<div class="row" style="justify-content:flex-end;margin-top:12px"><button type="button" class="chip" id="mfrs" style="flex:none">Reset to default</button><button type="button" class="chip" id="mfcx" style="flex:none">Cancel</button><button type="button" class="chip" id="mfok" style="flex:none;font-weight:600">Apply</button></div></div></dialog>
 <dialog id="asd" aria-labelledby="asdh"><div class="asf"><h2 id="asdh">Advanced sorting</h2><p class="note">Items are sorted by the active criteria from top to bottom. Double-click or drag a criterion to move it to the other list, or select criteria and use the arrows.</p>
 <div class="asg"><div><div class="ash" id="asah">Active criteria (in order)</div><ul id="asa" class="asl" aria-labelledby="asah" aria-multiselectable="true"></ul><div class="row" style="margin-top:6px"><button type="button" class="chip" id="asu" style="flex:none">Move up</button><button type="button" class="chip" id="asdn" style="flex:none">Move down</button></div></div>
 <div class="asm"><button type="button" class="chip" id="asto" aria-label="Move selected criteria to the active list" title="Move selected to active"><span class="mv">&#9664;</span></button><button type="button" class="chip" id="asfr" aria-label="Move selected criteria to the inactive list" title="Move selected to inactive"><span class="mv">&#9654;</span></button></div>
@@ -268,6 +283,50 @@ b.onclick=function(e){tog(k,v,exm(e));cp(k,id);go()};b.oncontextmenu=function(e)
 function cp(k,id){var s=st[k];[].forEach.call($(id).children,function(b){var v=b.dataset.v,e=s.exc.indexOf(v)>=0;b.className='chip'+(e?' off':'');b.setAttribute('aria-pressed',s.inc.indexOf(v)>=0);b.setAttribute('aria-label',(e?'Excluded: ':'')+b.title)})}
 chips('roles',ROLES,{},'roles');chips('acts',Object.keys(ACT),ACT,'acts');chips('freq',Object.keys(FQ),FQ,'freq');chips('buff',Object.keys(BUF),BUF,'buff');chips('bonus',Object.keys(BON),BON,'bonus');chips('dur',Object.keys(DUR),DUR,'dur');chips('abil',Object.keys(ABL),ABL,'abil');fill('rar',['common','uncommon','rare','unique'],{common:'Common',uncommon:'Uncommon',rare:'Rare',unique:'Unique'});DDS.rar.H=function(v){return ricon(v)+esc(DDS.rar.L(v))};paint('rar');fill('src',SBL.slice().sort());fill('cnt',['remaster','legacy'],{remaster:'Remaster',legacy:'Legacy'});
 $('clr').onclick=function(){['q','qd','pmin','pmax'].forEach(function(i){$(i).value=''});KEYS.forEach(function(k){st[k]={inc:[],exc:[]};paint(k)});['roles','acts','freq','buff','bonus','abil','dur'].forEach(function(k){cp(k,k)});go()};
+var FM=[['cls','Class'],['pop','Show Popular Items for this Class'],['lvl','Item level'],['q','Search name'],['qd','Search description'],['roles','General Categories'],['price','Price (min and max)'],['kind','Item type'],['slot','Worn slot'],['skill','Skill bonus'],['save','Saving throw bonus'],['buff','Passive effects'],['bonus','Bonus type'],['tr','Trait'],['usage','Usage'],['bulk','Bulk'],['inv','Invested'],['rar','Item rarity'],['g:abil','Activated abilities'],['g:wtype','Weapons'],['g:acat','Armor'],['g:rtype','Resistances and immunities'],['src','Source'],['cnt','Content (Legacy or Remaster)']],FMD=['cls','pop','lvl','q','roles','kind','slot','skill'],FMK='pf2e-filter-modules',FMA=FMD.slice();
+function fmName(id){for(var i=0;i<FM.length;i++)if(FM[i][0]==id)return FM[i][1];return id}
+function fmValid(a){return Array.isArray(a)?a.filter(function(id,i){return FM.some(function(m){return m[0]==id})&&a.indexOf(id)==i}):null}
+try{var _fm=fmValid(JSON.parse(localStorage.getItem(FMK)));if(_fm)FMA=_fm}catch(e){}
+function fmApply(){var box=$('fmods'),w={};[].forEach.call(box.children,function(e){w[e.dataset.m]=e});FMA.forEach(function(id){if(w[id]){w[id].hidden=false;box.appendChild(w[id])}});FM.forEach(function(m){if(FMA.indexOf(m[0])<0&&w[m[0]]){w[m[0]].hidden=true;box.appendChild(w[m[0]])}});if(typeof updChips=='function')updChips()}
+function fmSave(){try{localStorage.setItem(FMK,JSON.stringify(FMA))}catch(e){}}
+fmApply();
+(function(){var wa=[],sel={},ul={a:$('mfa'),i:$('mfi')},dk=null;
+function inact(){return FM.map(function(m){return m[0]}).filter(function(k){return wa.indexOf(k)<0})}
+function mk(k){var li=document.createElement('li');li.draggable=true;li.tabIndex=0;li.dataset.k=k;li.setAttribute('role','option');li.setAttribute('aria-selected',sel[k]?'true':'false');var s=document.createElement('span');s.className='asn';s.textContent=fmName(k);li.appendChild(s);
+li.onclick=function(){sel[k]=!sel[k];li.setAttribute('aria-selected',sel[k]?'true':'false')};
+li.ondblclick=function(){sel={};wa.indexOf(k)>=0?toI([k]):toA([k])};
+li.onkeydown=function(e){if(e.target!==li)return;if(e.key==' '||e.key=='Enter'){e.preventDefault();li.click()}};
+li.ondragstart=function(e){dk={k:k,from:wa.indexOf(k)>=0?'a':'i'};if(!sel[k]){sel={};sel[k]=true}li.classList.add('dgg');try{e.dataTransfer.setData('text/plain',k);e.dataTransfer.effectAllowed='move'}catch(x){}};
+li.ondragend=function(){li.classList.remove('dgg');dk=null;ul.a.classList.remove('dov');ul.i.classList.remove('dov')};return li}
+function empty(u,txt){var e=document.createElement('li');e.className='ase';e.style.cssText='border:0;cursor:default;background:none';e.textContent=txt;u.appendChild(e)}
+function draw(){ul.a.innerHTML='';ul.i.innerHTML='';wa.forEach(function(k){ul.a.appendChild(mk(k))});var r=inact();r.forEach(function(k){ul.i.appendChild(mk(k))});if(!wa.length)empty(ul.a,'No active filters. Drag or double-click filters from the inactive list.');if(!r.length)empty(ul.i,'All filters are active.')}
+function selIn(l){return l.filter(function(k){return sel[k]})}
+function toA(keys,at){keys.forEach(function(k){if(wa.indexOf(k)>=0)return;if(at==null||at>wa.length)wa.push(k);else{wa.splice(at,0,k);at++}});sel={};draw()}
+function toI(keys){wa=wa.filter(function(k){return keys.indexOf(k)<0});sel={};draw()}
+function mv(d){var a=wa;if(d<0){for(var i=1;i<a.length;i++)if(sel[a[i]]&&!sel[a[i-1]]){var x=a[i];a[i]=a[i-1];a[i-1]=x}}else{for(var j=a.length-2;j>=0;j--)if(sel[a[j]]&&!sel[a[j+1]]){var y=a[j];a[j]=a[j+1];a[j+1]=y}}draw()}
+$('mfto').onclick=function(){toA(selIn(inact()))};$('mffr').onclick=function(){toI(selIn(wa))};$('mfu').onclick=function(){mv(-1)};$('mfdn').onclick=function(){mv(1)};
+$('mfrs').onclick=function(){wa=FMD.slice();sel={};draw()};
+function idx(e){var li=[].slice.call(ul.a.querySelectorAll('li[data-k]'));for(var i=0;i<li.length;i++){var r=li[i].getBoundingClientRect();if(e.clientY<r.top+r.height/2)return i}return li.length}
+['a','i'].forEach(function(w){var u=ul[w];u.ondragover=function(e){if(dk){e.preventDefault();u.classList.add('dov')}};u.ondragleave=function(){u.classList.remove('dov')};
+u.ondrop=function(e){e.preventDefault();u.classList.remove('dov');if(!dk)return;var from=dk.from,pool=from=='a'?wa.slice():inact(),ks=selIn(pool);if(ks.indexOf(dk.k)<0)ks=[dk.k];dk=null;
+if(w=='i'){if(from=='a')toI(ks)}else if(from=='i')toA(ks,idx(e));else{var at=idx(e),rest=wa.filter(function(k){return ks.indexOf(k)<0}),moved=wa.filter(function(k){return ks.indexOf(k)>=0}),before=wa.slice(0,at).filter(function(k){return ks.indexOf(k)<0}).length;wa=rest.slice(0,before).concat(moved,rest.slice(before));sel={};draw()}}});
+$('mf').onclick=function(){wa=FMA.slice();sel={};draw();$('mfd').showModal()};
+$('mfcx').onclick=function(){$('mfd').close()};
+$('mfok').onclick=function(){FMA=wa.slice();fmSave();fmApply();$('mfd').close()}})();
+var FCH={roles:'l1',buff:'l4',bonus:'l4b',abil:'l5',acts:'l2',freq:'l3',dur:'l3d'};
+function fLab(k){var e=$('lb'+k)||$(FCH[k]);return e?e.textContent:k}
+function vLab(k,v){if(DDS[k])return DDS[k].L(v);var b=[].filter.call($(k).children,function(c){return c.dataset.v==v})[0];return b?(b.title||b.textContent):v}
+function updChips(){var el=$('achips');if(!el)return;var a=[],c=$('cls').value,q=$('q').value.trim(),qd=$('qd').value.trim(),lo=$('lo').value,hi=$('hi').value,pn=$('pmin').value,px=$('pmax').value;
+if(c&&c!='Any')a.push(['Class: '+c,0,function(){$('cls').value='Any'}]);
+if(popOn)a.push(['Popular items',0,function(){$('pop').click()}]);
+if((lo&&lo!='0')||hi!=='')a.push(['Level: '+(hi===''?lo+' or higher':lo=='0'||lo===''?'up to '+hi:lo+' to '+hi),0,function(){$('lo').value='0';$('hi').value=''}]);
+if(pn!==''||px!=='')a.push(['Price: '+(px===''?pn+' gp or more':pn===''?'up to '+px+' gp':pn+' to '+px+' gp'),0,function(){$('pmin').value='';$('pmax').value=''}]);
+if(q)a.push(['Name: "'+q+'"',0,function(){$('q').value=''}]);
+if(qd)a.push(['Description: "'+qd+'"',0,function(){$('qd').value=''}]);
+KEYS.forEach(function(k){var s=st[k];s.inc.forEach(function(v){a.push([fLab(k)+': '+vLab(k,v),0,function(){tog(k,v,false)}])});s.exc.forEach(function(v){a.push([fLab(k)+': not '+vLab(k,v),1,function(){tog(k,v,true);}])})});
+el.innerHTML='';el.hidden=!a.length;if(!a.length)return;
+a.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='ac'+(x[1]?' neg':'');b.innerHTML=esc(x[0])+' <b aria-hidden="true">×</b>';b.setAttribute('aria-label','Remove filter: '+x[0]);b.onclick=function(){x[2]();KEYS.forEach(function(k){DDS[k]?paint(k):$(k)&&cp(k,k)});go()};el.appendChild(b)});
+if(a.length>1){var z=document.createElement('button');z.type='button';z.className='ac';z.style.paddingRight='10px';z.textContent='Clear all';z.onclick=function(){$('clr').click()};el.appendChild(z)}}
 function setCustom(on){var s=$('sort'),o=s.querySelector('option[value="custom"]');if(on){if(!o){o=document.createElement('option');o.value='custom';o.textContent='Custom';s.appendChild(o)}s.value='custom'}else if(o){if(s.value=='custom')s.value='score';s.removeChild(o)}$('sdir').style.display=on?'none':''}
 $('sort').onchange=function(){setCustom(this.value=='custom');go()};
 (function(){var wa=[],wd={},sel={},ul={a:$('asa'),i:$('asi')},dk=null;
@@ -548,7 +607,7 @@ if(x.k=='weapon'){if(RK[x.c]>t[0])s-=3;if(x.g&&t[2].split(' ').indexOf(x.g)>=0)s
 if(t[0]==2&&(x.b||[]).indexOf('damage')>=0)s+=2;
 var r=CR[c.cn]||(CR[c.cn]=new RegExp(t[1],'i'));if(r.test(x.n+' '+x.d))s+=1;return s}
 function updGrp(){[].forEach.call(document.querySelectorAll('details.fg'),function(g){var n=0;g.dataset.k.split(',').forEach(function(k){n+=st[k].inc.length+st[k].exc.length});g.querySelector('.fgn').textContent=n?' ('+n+' active)':'';if(n)g.open=true})}
-function updFt(){updGrp();var n=0;KEYS.forEach(function(k){n+=st[k].inc.length+st[k].exc.length});['q','qd','pmin','pmax','lo','hi'].forEach(function(i){var v=$(i).value;if(v&&v!='0')n++});if(popOn)n++;var o=$('fpanel').classList.contains('open');$('ftog').textContent=(n?'Filters ('+n+' active)':'Filters')+' \u2014 tap to '+(o?'hide':'show')+' \u25be'.replace('\u25be',o?'\u25b4':'\u25be')}
+function updFt(){updGrp();updChips();var n=0;KEYS.forEach(function(k){n+=st[k].inc.length+st[k].exc.length});['q','qd','pmin','pmax','lo','hi'].forEach(function(i){var v=$(i).value;if(v&&v!='0')n++});if(popOn)n++;var o=$('fpanel').classList.contains('open');$('ftog').textContent=(n?'Filters ('+n+' active)':'Filters')+' \u2014 tap to '+(o?'hide':'show')+' \u25be'.replace('\u25be',o?'\u25b4':'\u25be')}
 $('ftog').onclick=function(){var o=!$('fpanel').classList.contains('open');$('fpanel').classList.toggle('open',o);this.setAttribute('aria-expanded',o);updFt()};
 ['q','qd'].forEach(function(id){$(id).addEventListener('keydown',function(e){if(e.key!='Enter'||!window.matchMedia||!window.matchMedia('(max-width:800px)').matches)return;e.preventDefault();var el=this;run();el.blur();var p=$('fpanel');p.classList.remove('open');$('ftog').setAttribute('aria-expanded','false');updFt();setTimeout(function(){var r=$('list').querySelector('.item');if(r&&r.scrollIntoView)r.scrollIntoView({block:'start',behavior:'smooth'})},60)})});
 $('fcol').onclick=function(){document.querySelector('main').classList.add('fc');$('fopen').focus()};$('fopen').onclick=function(){document.querySelector('main').classList.remove('fc');$('fcol').focus()};
