@@ -254,7 +254,7 @@ if(b.indexOf('speed')>=0||sk.indexOf('Athletics')>=0||sk.indexOf('Acrobatics')>=
 if(!r.length||sk.length||b.indexOf('vision')>=0)r.push('utility');x.R=r});
 var GSR=/\binnate\b|\b(can|may)\s+(also\s+)?cast\b|\b(allows?|lets?|enables?)\s+(you|its \w+|the \w+)\b[^.\n]{0,40}\bcast\b|\b(ability|power) to cast\b/i;
 function hasAct(x){if(x._ha==null)x._ha=!!((x.a&&x.a.length)||/(^|\n)Activate\b/.test(x.x||x.d||''));return x._ha}
-D.forEach(function(x){if(x.k=='consumable')return;var t=x.x||x.d||'',m=t.search(/(^|\n)Activate/),p=m<0?t:t.slice(0,m);if(GSR.test(p))x.b=(x.b||[]).concat('spell')});
+D.forEach(function(x){if(x.k=='consumable')return;var t=x.x||x.d||'',m=t.search(/(^|\n)Activate/),p=m<0?t:t.slice(0,m);if(GSR.test(p)&&p.indexOf('\x01s:')>=0)x.b=(x.b||[]).concat('spell')});
 var KEYS=['roles','acts','freq','buff','kind','slot','skill','grp','wcat','dtype','acat','agrp','bw','wdie','hands','wrange','wreload','wtype','ba','tr','usage','rar','abil','dur','bonus','src','cnt','save','inv','rtype','rval','itype','bulk','hasact'],st={},page=1;KEYS.forEach(function(k){st[k]={inc:[],exc:[]}});
 var DDS={};
 function go(){page=1;run()}
