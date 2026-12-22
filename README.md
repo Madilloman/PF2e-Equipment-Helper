@@ -17,7 +17,7 @@ A free GitHub account is needed to open an issue.
 ## Key features
 
 ### Browse
-Pick a **class**, then narrow the list with an item **level range** and a **price range** (Price Min and Price Max, in gp). You can also search item names and descriptions, and sort results by item score, level or price (ascending or descending).
+Pick a **class**, then narrow the list with an item **level range** and various filters. You can also search item names and descriptions, and sort results by item score, level or price (ascending or descending).
 
 - **Show Popular Items for this Class:** Clicking this button shows the "What to Look For" section for your class, and displays a curated list of well-regarded gear.
 - **Active filter chips:** Every filter you apply appears as a chip above the results. Click a chip to remove that filter, or use Clear all.
